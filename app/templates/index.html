@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Match day starts here</p>
+      <h1>Every seat.<br>Every sport.<br><em>One place.</em></h1>
+      <p class="lead">Find upcoming matches, book tickets in seconds and keep every booking in one dashboard. Organizers publish events and track sales live.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/events">Browse events</a>
+        <a class="btn btn-ghost btn-lg" href="/register" id="heroSecondary">Create an account</a>
+      </div>
+    </div>
+    <div class="scoreboard" aria-label="Platform numbers">
+      <div class="score"><span id="statEvents">-</span><small>Upcoming events</small></div>
+      <div class="score"><span id="statSports">-</span><small>Sports</small></div>
+      <div class="score"><span id="statSeats">-</span><small>Seats available</small></div>
+      <div class="score"><span id="statCities">-</span><small>Cities</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Coming up next</h2>
+      <a href="/events" class="link-arrow">All events</a>
+    </div>
+    <div id="featured" class="event-grid"><p class="muted">Loading events...</p></div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <h2>Built for everyone at the game</h2>
+    <div class="role-grid">
+      <article class="role-card">
+        <span class="role-num">01</span>
+        <h3>Attendees</h3>
+        <p>Search by sport or city, book up to 10 tickets at once, and cancel before the event starts.</p>
+      </article>
+      <article class="role-card">
+        <span class="role-num">02</span>
+        <h3>Organizers</h3>
+        <p>Create and edit events, set prices and capacity, and see who booked and how much you earned.</p>
+      </article>
+      <article class="role-card">
+        <span class="role-num">03</span>
+        <h3>Administrators</h3>
+        <p>Manage users and roles, oversee every event and booking, and keep the platform healthy.</p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}"></script>{% endblock %}
