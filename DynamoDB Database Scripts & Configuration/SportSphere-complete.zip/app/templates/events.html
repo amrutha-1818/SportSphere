@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Events</h1>
+    <form id="filters" class="filters" role="search">
+      <label class="sr-only" for="q">Search</label>
+      <input type="search" id="q" name="q" placeholder="Search by event, venue or city" maxlength="80">
+      <label class="sr-only" for="sport">Sport</label>
+      <select id="sport" name="sport"><option value="">All sports</option></select>
+      <button class="btn btn-primary" type="submit">Search</button>
+      <button class="btn btn-ghost" type="button" id="clearFilters">Clear</button>
+    </form>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <p id="resultCount" class="muted"></p>
+    <div id="eventList" class="event-grid"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/events.js') }}"></script>{% endblock %}

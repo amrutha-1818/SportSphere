@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container dash-head">
+    <div>
+      <p class="eyebrow" id="dashRole">Dashboard</p>
+      <h1 id="dashTitle">Dashboard</h1>
+    </div>
+    <div id="dashActions"></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div id="stats" class="stat-grid"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="panel" class="panel" role="tabpanel"><p class="muted">Loading...</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
