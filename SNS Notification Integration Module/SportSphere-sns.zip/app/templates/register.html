@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <form class="card auth-card" id="registerForm" novalidate>
+    <h1>Create account</h1>
+    <p class="muted">Book tickets or publish your own events.</p>
+    <div class="form-error" id="formError" hidden></div>
+    <div class="field">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
+      <small class="field-error" data-error="name"></small>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+      <small class="field-error" data-error="email"></small>
+    </div>
+    <div class="field">
+      <label for="phone">Mobile number (optional)</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+919876543210">
+      <small class="hint">For booking alerts by SMS.</small>
+      <small class="field-error" data-error="phone"></small>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" required>
+      <small class="hint">At least 8 characters, with a letter and a number.</small>
+      <small class="field-error" data-error="password"></small>
+    </div>
+    <div class="field">
+      <label for="confirm">Confirm password</label>
+      <input type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+      <small class="field-error" data-error="confirm"></small>
+    </div>
+    <fieldset class="field role-choice">
+      <legend>I want to</legend>
+      <label><input type="radio" name="role" value="attendee" checked> <span>Book tickets<small>Attendee</small></span></label>
+      <label><input type="radio" name="role" value="organizer"> <span>Host events<small>Organizer</small></span></label>
+      <small class="field-error" data-error="role"></small>
+    </fieldset>
+    <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    <p class="auth-alt">Already registered? <a href="/login">Log in</a></p>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}
